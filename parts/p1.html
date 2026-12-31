@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f7cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="游戏与赚钱工具箱">
+<title>游戏与赚钱工具箱</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f7cff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff'%3E⚡%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:#f2f4f8;color:#1a1d24;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55;max-width:640px;margin:0 auto;padding-bottom:76px}
+.hd{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#4f7cff,#7b5cff);color:#fff;padding:14px 16px 12px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.hd small{font-weight:400;font-size:12px;opacity:.85}
+.view{display:none;padding:12px 0}
+.view.on{display:block}
+.card{background:#fff;border-radius:14px;margin:10px 12px;padding:14px;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+.card h3{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card h3 .tag{margin-left:auto;font-size:11px;font-weight:400}
+.stats{display:flex;gap:8px;margin-top:4px}
+.stats>div{flex:1;background:#f6f8fc;border-radius:10px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-size:18px;color:#4f7cff}
+.stats span{font-size:11px;color:#6b7280}
+.btn{display:inline-block;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+.btn.pri{background:#4f7cff;color:#fff}
+.btn.ghost{background:#eef1f7;color:#333}
+.btn.danger{background:#fee2e2;color:#c0392b}
+.btn.mini{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn:active{opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.entry{display:flex;flex-direction:column;align-items:center;background:#f6f8fc;border-radius:12px;padding:12px 4px;text-decoration:none;color:#1a1d24;font-size:12px;gap:5px}
+.entry .ico{font-size:22px}
+.inp{width:100%;border:1px solid #dfe4ee;border-radius:10px;padding:10px 12px;font-size:15px;background:#fff;color:#1a1d24}
+.inp:focus{outline:2px solid #4f7cff55;border-color:#4f7cff}
+label.lb{display:block;font-size:12px;color:#6b7280;margin:8px 0 4px}
+.list-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f7}
+.list-item:last-child{border-bottom:0}
+.list-item .grow{flex:1;min-width:0}
+.list-item .t{font-weight:600;font-size:14px;word-break:break-all}
+.list-item .s{font-size:12px;color:#6b7280}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#eef1f7;color:#555;margin:2px 3px 2px 0}
+.pill.blue{background:#e3ecff;color:#2b5fd9}
+.pill.green{background:#e2f7e8;color:#1e8a4c}
+.pill.orange{background:#fff0dc;color:#c2710b}
+.pill.red{background:#fee2e2;color:#c0392b}
+.pill.gray{background:#eef1f7;color:#6b7280}
+.type{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;color:#fff;margin:1px 2px 1px 0}
+.normal{background:#9099a1}.fire{background:#ff9c54}.water{background:#4d90d5}.electric{background:#f3d23b;color:#5a4a00}.grass{background:#63bb5b}.ice{background:#73cec0}.fighting{background:#ce4069}.poison{background:#ab6ac8}.ground{background:#d97845}.flying{background:#8fa9dd}.psychic{background:#f97176}.bug{background:#90c12c}.rock{background:#c7b78b}.ghost{background:#5269ac}.dragon{background:#0a6dc4}.dark{background:#5a5366}.steel{background:#5a8ea1}.fairy{background:#ec8fe6;color:#5a0c50}
+#tabbar{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-top:1px solid #e8ecf3;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+#tabbar button{flex:1;background:none;border:0;padding:8px 0 6px;font-size:11px;color:#8a93a3;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#tabbar button .ico{font-size:20px}
+#tabbar button.on{color:#4f7cff;font-weight:700}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(20,25,40,.88);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+#sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:50;display:none}
+#sheet.on{display:block}
+#sheet .mask{position:absolute;inset:0;background:rgba(10,15,30,.45)}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;max-height:82vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sec{display:none}
+.sec.on{display:block}
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;margin-top:4px}
+.subnav button{flex-shrink:0;border:0;background:#fff;color:#555;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.subnav button.on{background:#4f7cff;color:#fff}
+details.gcard{background:#fff;border-radius:12px;margin:8px 12px;box-shadow:0 1px 3px rgba(20,30,60,.06);overflow:hidden}
+details.gcard summary{padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.gcard summary::after{content:"▾";margin-left:auto;color:#8a93a3;transition:transform .15s}
+details.gcard[open] summary::after{transform:rotate(180deg)}
+details.gcard .bd{padding:0 14px 14px;font-size:14px;color:#333}
+details.gcard .bd li{margin:4px 0 4px 18px}
+details.gcard .yr{font-size:11px;color:#6b7280;font-weight:400}
+.tip{font-size:12px;color:#6b7280;background:#f6f8fc;border-radius:10px;padding:10px 12px;margin-top:10px}
+.kv{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.hr{height:1px;background:#eef1f6;margin:10px 0}
+.cht-wrap{overflow-x:auto;background:#fff;border-radius:12px;margin:8px 12px;padding:8px;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+table.cht{border-collapse:collapse;font-size:11px;white-space:nowrap}
+table.cht th,table.cht td{border:1px solid #e5e9f2;padding:3px 5px;text-align:center}
+table.cht th{background:#f2f5fb;position:sticky;top:0}
+table.cht td.h0{background:#c8f0d5;font-weight:700}
+table.cht td.h1{background:#e2f7e8}
+table.cht td.h2{background:#fee2e2;font-weight:700}
+table.cht td.h3{background:#fff0dc}
+table.cht td.h4{background:#d9e2f5}
+.dexrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f0f2f7;cursor:pointer}
+.dexrow:last-child{border-bottom:0}
+.dexrow .no{width:40px;font-size:11px;color:#8a93a3;flex-shrink:0}
+.dexrow .grow{flex:1;min-width:0}
+.dexrow .nm{font-weight:600;font-size:14px}
+.dexrow .en{font-size:11px;color:#8a93a3}
+.dexrow .star{flex-shrink:0;font-size:18px;color:#d5dae4;background:none;border:0;cursor:pointer}
+.dexrow .star.on{color:#f5b50a}
+.badge{display:inline-block;font-size:10px;background:#e3ecff;color:#2b5fd9;border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.filters{display:flex;gap:6px;align-items:center;padding:8px 12px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px}
+.chips button{flex-shrink:0;border:0;background:#fff;color:#555;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,60,.08)}
+.chips button.on{background:#4f7cff;color:#fff}
+a.ext{color:#2b5fd9;text-decoration:none;word-break:break-all}
+.foot{font-size:11px;color:#9aa2b1;text-align:center;padding:10px 16px 4px}
+</style>
+</head>
+<body>
+<div class="hd"><span>⚡ 游戏与赚钱工具箱</span><small id="hd-sub">一页搞定</small></div>
+
+<!-- ============ 总览 ============ -->
+<section class="view on" id="view-home">
+  <div class="card">
+    <h3>💰 收入总览 <span class="tag">手动记账，数据只存本机</span></h3>
+    <div class="stats">
+      <div><b id="st-total">0</b><span>总收入(元)</span></div>
+      <div><b id="st-wait">0</b><span>待确认</span></div>
+      <div><b id="st-done">0</b><span>已到账</span></div>
+    </div>
+    <div style="margin-top:10px"><a class="btn pri" style="width:100%" href="#ledger">去记一笔</a></div>
+  </div>
+  <div class="card">
+    <h3>📦 快递简况</h3>
+    <div id="home-pkg">还没有添加快递单号。</div>
+    <div style="margin-top:10px"><a class="btn ghost" style="width:100%" href="#pkg">去查物流</a></div>
+  </div>
+  <div class="card">
+    <h3>📍 买家地址 <span class="pill red" id="addr-badge">未锁定</span></h3>
+    <div id="addr-text" style="font-size:14px;color:#444;word-break:break-all;background:#f6f8fc;border-radius:10px;padding:10px 12px">还没填写地址。点下面“编辑地址”，把闲鱼买家的收货地址粘进来保存。</div>
+    <div class="grid2" style="margin-top:10px">
+      <button class="btn ghost" onclick="copyAddr()">复制地址</button>
+      <button class="btn ghost" onclick="editAddr()">编辑地址</button>
+      <button class="btn danger" id="addr-lockbtn" onclick="toggleAddrLock()" style="grid-column:1/3">🔒 锁定地址</button>
+    </div>
+    <div class="tip">锁定后想修改需要两步确认，专门防止你手滑把地址改错。放心：这里只是备忘，不会改动闲鱼、抖店或华为商城里的任何真实订单。</div>
+  </div>
+  <div class="card">
+    <h3>🔗 快捷入口</h3>
+    <div class="grid4">
+      <a class="entry" href="https://www.goofish.com" target="_blank" rel="noopener"><span class="ico">🐟</span>闲鱼</a>
+      <a class="entry" href="https://fxg.jinritemai.com" target="_blank" rel="noopener"><span class="ico">🏪</span>抖店</a>
+      <a class="entry" href="https://www.vmall.com" target="_blank" rel="noopener"><span class="ico">🌸</span>华为商城</a>
+      <a class="entry" href="https://www.cainiao.com" target="_blank" rel="noopener"><span class="ico">🚚</span>菜鸟</a>
+      <a class="entry" href="https://www.kuaidi100.com" target="_blank" rel="noopener"><span class="ico">🔎</span>快递100</a>
+      <a class="entry" href="https://www.goofish.com/orderlist" target="_blank" rel="noopener"><span class="ico">📃</span>闲鱼订单</a>
+      <a class="entry" href="https://www.vmall.com/order" target="_blank" rel="noopener"><span class="ico">📦</span>华为订单</a>
+      <a class="entry" href="#guide" onclick="showGuide('g-zelda')"><span class="ico">🗡️</span>塞尔达</a>
+    </div>
+    <div class="tip">账号里的真实数据需要登录，这些按钮只负责把你送到对应页面，登录你自己完成，工具不会碰你的账号。</div>
+  </div>
+  <div class="card">
+    <h3>🧰 工具入口</h3>
+    <div class="grid2">
+      <a class="entry" href="#dex"><span class="ico">🔴</span>宝可梦图鉴</a>
+      <a class="entry" href="#guide" onclick="showGuide('g-legend')"><span class="ico">🏆</span>神兽获取</a>
+      <a class="entry" href="#guide" onclick="showGuide('g-excl')"><span class="ico">⚔️</span>剑盾版本限定</a>
+      <a class="entry" href="#guide" onclick="showGuide('g-mario')"><span class="ico">🍄</span>马里奥百科</a>
+    </div>
+  </div>
+  <div class="foot">宝可梦数据来自公开资料整理；塞尔达/马里奥为要点攻略，完整逐条攻略请看文末外链。本页不联网登录任何账号，你的单号/账本/地址只保存在你自己的手机里。</div>
+</section>
+
+<!-- ============ 快递 ============ -->
+<section class="view" id="view-pkg">
+  <div class="card">
+    <h3>➕ 添加快递</h3>
+    <label class="lb">快递单号</label>
+    <input class="inp" id="pkg-nu" placeholder="例如 7732XXXXXXXX" inputmode="numeric">
+    <label class="lb">快递公司</label>
+    <select class="inp" id="pkg-com">
+      <option value="auto">自动识别（推荐）</option>
+      <option value="shunfeng">顺丰</option>
+      <option value="yuantong">圆通</option>
+      <option value="zhongtong">中通</option>
+      <option value="shentong">申通</option>
+      <option value="yunda">韵达</option>
+      <option value="ems">邮政EMS</option>
+      <option value="jtexpress">极兔</option>
+      <option value="jd">京东</option>
+      <option value="debangkuaidi">德邦</option>
+    </select>
+    <label class="lb">备注（可选，例如：闲鱼·华为积分买家）</label>
+    <input class="inp" id="pkg-note" placeholder="这单是啥">
+    <div style="margin-top:12px"><button class="btn pri" style="width:100%" onclick="addPkg()">保存并添加</button></div>
+  </div>
+  <div class="card">
+    <h3>📦 我的快递</h3>
+    <div id="pkg-list"><div style="color:#8a93a3;font-size:13px">还没有快递。寄出后把单号填进来，就能每天在这里查。</div></div>
+  </div>
+  <div class="card" id="pkg-result" style="display:none">
+    <h3>🚚 物流跟踪</h3>
+    <div id="pkg-result-body"></div>
+  </div>
+  <div class="card">
+    <h3>💡 单号在哪里看</h3>
+    <ul style="font-size:13px;color:#444;padding-left:18px">
+      <li>闲鱼：发货后进「我的 → 我卖出的 → 订单详情 → 查看物流」，能看到快递公司和单号。</li>
+      <li>华为商城：我的订单 → 订单详情 → 物流信息。</li>
+      <li>你自己寄的：快递点给你回执/短信/菜鸟裹裹里都有单号。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 账本 ============ -->
+<section class="view" id="view-ledger">
+  <div class="card">
+    <h3>✏️ 记一笔</h3>
+    <label class="lb">平台</label>
+    <select class="inp" id="lg-platform">
+      <option>闲鱼</option><option>抖店</option><option>华为商城</option><option>华为积分</option><option>其他</option>
+    </select>
+    <label class="lb">金额（元）</label>
+    <input class="inp" id="lg-amount" type="number" inputmode="decimal" placeholder="例如 99.9">
+    <label class="lb">状态</label>
+    <select class="inp" id="lg-status">
+      <option>发货中</option><option>待确认</option><option>已到账</option>
+    </select>
+    <label class="lb">备注（可选）</label>
+    <input class="inp" id="lg-note" placeholder="例如：华为积分 5000 分">
+    <div style="margin-top:12px"><button class="btn pri" style="width:100%" onclick="addLedger()">记账</button></div>
+  </div>
+  <div class="card">
+    <h3>📊 小统计</h3>
+    <div class="stats">
+      <div><b id="lg-total">0</b><span>总收入</span></div>
+      <div><b id="lg-wait">0</b><span>待确认</span></div>
+      <div><b id="lg-done">0</b><span>已到账</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📒 明细</h3>
+    <div id="lg-list"><div style="color:#8a93a3;font-size:13px">还没有账目。</div></div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<!-- ============ 宝可梦图鉴 ============ -->
+<section class="view" id="view-dex">
+  <div class="card" style="padding-bottom:10px">
+    <h3>🔴 宝可梦图鉴 <span class="tag" id="dex-count"></span></h3>
+    <input class="inp" id="dex-q" placeholder="搜名字/编号/英文，如：皮卡丘、25、pika" style="margin-top:6px">
+    <div class="chips" id="dex-gens"></div>
+    <div class="filters">
+      <select class="inp" id="dex-type" style="width:auto;flex:1">
+        <option value="">全部属性</option>
+      </select>
+      <button class="btn mini ghost" id="dex-owned" onclick="toggleOwned()">⭐只看已收藏</button>
+    </div>
+  </div>
+  <div class="card"><div id="dex-list" style="max-height:52vh;overflow-y:auto"></div></div>
+  <div class="tip">点击任意一只看详情：属性、弱点、进化方式、登场世代、剑盾能否获得、以及收藏「我已经抓到」。历代完整获取攻略可点详情里的「百科」按钮查看。</div>
+</section>
+
+<!-- ============ 攻略 ============ -->
+<section class="view" id="view-guide">
+  <div class="subnav">
+    <button class="on" data-g="g-legend">🏆 神兽</button>
+    <button data-g="g-excl">⚔️ 剑盾限定</button>
+    <button data-g="g-chart">🧮 克制表</button>
+    <button data-g="g-zelda">🗡️ 塞尔达</button>
+    <button data-g="g-mario">🍄 马里奥</button>
+  </div>
+
+  <div class="sec on" id="g-legend">
+    <div class="card">
+      <h3>《剑/盾》本体能拿的 3 只</h3>
+      <ul style="font-size:14px;color:#333;padding-left:18px">
+        <li><b>无极汰那</b>：主线剧情，拳关市能源工厂塔顶，击败后强制捕获（必捉，不用扔球），Lv60。</li>
+        <li><b>苍响</b>（剑版封面神）：通关成为冠军后，继续做索德、希尔伯特剧情 → 微寐森林找赫普 → 最后到拳关市能源工厂楼顶，压制后它会留下等你抓，Lv70。你已有二周目，直接按这段走。</li>
+        <li><b>属性：空</b>：通关后去宫门市对战塔，剧情获得；亲密度满后进化为<b>银伴战兽</b>。</li>
+      </ul>
+      <div class="tip">藏玛然特是《盾》的封面神，剑版剧情里没有，只能找玩家交换或等 HOME 传（也传不进剑——它本来就有剑盾数据，可交换获得，但自己剧情抓不到）。</div>
+    </div>
+    <div class="card">
+      <h3>DLC 扩展票的神兽（没买 DLC 就没有）</h3>
+      <ul style="font-size:14px;color:#333;padding-left:18px">
+        <li><b>铠之孤岛</b>：熊徒弟（道场剧情）→ 武道熊师（双拳塔二选一：恶/水）；伽勒尔三鸟（急冻鸟/闪电鸟/火焰鸟的伽勒尔样子，定点）。</li>
+        <li><b>冠之雪原</b>：蕾冠王 + 坐骑雪暴马/灵幽马（二选一）；雷吉艾勒奇 / 雷吉铎拉戈（二选一）；集齐雷吉系后抓圣柱王；极巨大冒险（超梦、多只传说，通关捕获率特殊）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>《传说 阿尔宙斯》里的神兽（你也有这游戏）</h3>
+      <ul style="font-size:14px;color:#333;padding-left:18px">
+        <li>帝牙卢卡 / 帕路奇亚：主线神奥神殿，Lv65（根据选择先抓一只，另一只之后剧情抓）。</li>
+        <li>三圣菇（由克希/艾姆利多/亚克诺姆）：通关后「湖之石板」任务。</li>
+        <li>骑拉帝纳：望罗剧情后；席多蓝恩、克雷色利亚：后期调查任务。</li>
+        <li><b>阿尔宙斯</b>：收集齐全洗翠图鉴（全部非幻之宝可梦）→ 触发「被称为神的宝可梦」→ 神奥神殿，Lv75。</li>
+        <li>谢米：有《剑/盾》存档 → 副任务 92；达克莱伊：有《晶灿钻石/明亮珍珠》存档 → 副任务。</li>
+      </ul>
+      <div class="tip">注意：阿尔宙斯没有《剑盾》的数据，传不进《剑》；阿尔宙斯里的神兽要进《剑》，只能靠 Pokémon HOME 按规则中转，图鉴里没数据的就进不去。</div>
+    </div>
+  </div>
+
+  <div class="sec" id="g-excl">
+    <div class="card">
+      <h3>⚔️ 剑版专属（本体）</h3>
+      <div id="excl-sw" class="kv"></div>
+      <h3 style="margin-top:14px">🛡️ 盾版专属（本体）</h3>
+      <div id="excl-sh" class="kv"></div>
+      <div class="tip">版本限定只能靠交换/联机获得；上面列出的是本体主要限定（DLC 里还有少量）。想补齐图鉴就找对方版本玩家换。</div>
+    </div>
+  </div>
+
+  <div class="sec" id="g-chart">
+    <div class="card"><h3>🧮 属性克制表</h3>
+      <p style="font-size:12px;color:#6b7280">行＝攻击招式属性，列＝防守宝可梦属性。绿色＝效果拔群，红色＝效果不佳，白字＝无效。双击某格可跳转图鉴（支持双属性计算）。</p>
+    </div>
+    <div class="cht-wrap"><div id="chart-box"></div></div>
+    <div class="card"><h3>🔍 双属性弱点速算</h3>
+      <div class="grid2">
+        <div><label class="lb">属性一</label><select class="inp" id="ct1"></select></div>
+        <div><label class="lb">属性二（可选）</label><select class="inp" id="ct2"></select></div>
+      </div>
+      <div id="ct-out" style="margin-top:10px;font-size:14px"></div>
+    </div>
+  </div>
